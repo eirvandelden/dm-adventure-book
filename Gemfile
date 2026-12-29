@@ -7,6 +7,7 @@ gem "acts-as-taggable-on"
 gem "activemodel-serializers-xml"
 gem "alchemy_cms", "~> 8.3"
 gem "alchemy-devise", "~> 8.3"
+gem "dragonfly", "~> 1.4"
 gem "bootsnap", require: false
 gem "dotenv-rails"
 gem "haml-rails"
