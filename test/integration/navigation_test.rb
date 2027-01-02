@@ -48,6 +48,23 @@ class NavigationTest < ActionDispatch::IntegrationTest
     assert_select "ul.navigation a", text: page.name
   end
 
+  test "a restricted page defaults to the member role" do
+    assert_equal [ "member" ], @restricted_child.permitted_roles
+  end
+
+  test "a restricted page is readable by a member and not by an anonymous visitor" do
+    member = Alchemy::User.new(alchemy_roles: [ "member" ])
+
+    assert @restricted_child.readable_by?(member)
+    assert_not @restricted_child.readable_by?(nil)
+  end
+
+  test "a restricted page is hidden from a user without the member role" do
+    editor = Alchemy::User.new(alchemy_roles: [ "editor" ])
+
+    assert_not @restricted_child.readable_by?(editor)
+  end
+
   private
 
   def create_child_page(parent, name:, restricted:, visible: nil)
