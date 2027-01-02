@@ -22,3 +22,27 @@ Round 1 fixes hold: the three new tests in `test/integration/navigation_test.rb`
 Round 1 format: the Important finding had a sentence after its `fixed (...)` slot, so `commit-review` read it as open. Round 2 moves that sentence here and leaves the slot as `fixed (Test restricted page access after the Alchemy 8.4 upgrade)`. The sentence: the PR body tells Etienne to check production users and restricted pages before the deploy. That check stays a manual step before the deploy, because an editor or admin account without the `member` role loses read access to restricted pages.
 
 No findings.
+
+## Round 3 — 2027-01-02T19:12Z — ec9e1ae
+
+Round 2 was committed (ec9e1ae), but `git push -u origin HEAD` was refused by the pre-push `rubocop` hook. The cause is the environment, not the code: the hook runs the Ruby 4.0.10 `rubocop` binstub (`~/.local/share/rv/gems/ruby/4.0.0/bin/rubocop`) with the Ruby 4.1.0 `GEM_PATH`, and it fails with `Could not find 'racc'`. `rv run -- bin/rubocop` passes (81 files, no offenses). Rule 8 says the reviewer does not fix tooling, and the push did not use `--no-verify`.
+
+- [ ] Important: `deliver --check` exits 1 with "open critique findings remain". `plan_critique.rb` reads the Critique section to the end of the file, so the "## Decisions during delivery" section that the round-1 Nit fix appended after "## Critique" is parsed as unreadable critique lines. Move "## Decisions during delivery" above "## Critique", so the Critique stays the last section — `docs/changes/ruby-4-1/plan.md:66` → fixed (docs: move delivery decisions above the critique in the ruby-4-1 plan)
+
+## Round 4 — 2027-01-02T19:20Z — 1a1c6c1
+
+Since round 2 (a4163c2) only `plan.md` and `review.md` changed, so no code changed. Checks on Ruby 4.1.0 (`rv run`, `ruby -v` prints 4.1.0): `bin/rails test` with `RUBYOPT=-W:deprecated` 14 runs, 23 assertions, 0 failures; `bin/rubocop` 81 files, no offenses. Round 3's fix holds: "## Critique" is now the last section of `plan.md`.
+
+The branch is still not pushed: `origin/ruby-4-1` is at a4163c2, behind ec9e1ae and 1a1c6c1, because the pre-push `rubocop` hook failed in round 3 (environment, see round 3).
+
+- [ ] Important: `deliver --check` still exits 1, now with "The plan's reference does not hold: ## Repository facts must sit just before the copied ## Critique". `ReferencePlan.without_facts` accepts only lines that do not start with `## ` between "## Repository facts" and "## Critique", so the separate "## Decisions during delivery" section breaks the reference link. Demote it to "### Decisions during delivery", so it sits inside "## Repository facts". A scratch copy with that one change gives `ReferencePlan.problems == []` — `docs/changes/ruby-4-1/plan.md:48` → fixed (docs: nest delivery decisions in the repository facts of the ruby-4-1 plan)
+
+## Round 5 — 2027-01-02T19:30Z — e2983fb
+
+Since round 2 (a4163c2) only `plan.md` and `review.md` changed, so no code changed. Checks on Ruby 4.1.0 (`rv run`, `ruby -v` prints 4.1.0): `bin/rails test` with `RUBYOPT=-W:deprecated` 14 runs, 23 assertions, 0 failures; `bin/rubocop` 81 files, no offenses; `bin/brakeman` no warnings; `bin/bundler-audit check --update` no vulnerabilities.
+
+Round 4's fix holds: "### Decisions during delivery" now sits inside "## Repository facts", and "## Critique" follows it directly as the last section of `plan.md`. The Bugs, Security, Compliance and Design passes over the full diff against `origin/master` find nothing new since round 2.
+
+The branch is still not pushed: `origin/ruby-4-1` is at a4163c2, because the pre-push `rubocop` hook failed in round 3 (environment, see round 3).
+
+No findings.
