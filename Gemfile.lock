@@ -499,8 +499,8 @@ PLATFORMS
 DEPENDENCIES
   activemodel-serializers-xml
   acts-as-taggable-on
-  alchemy-devise (~> 8.3)
-  alchemy_cms (~> 8.3)
+  alchemy-devise (~> 8.4)
+  alchemy_cms (~> 8.4)
   bootsnap
   brakeman
   bundler-audit
