@@ -5,10 +5,11 @@ ruby file: ".ruby-version"
 
 gem "acts-as-taggable-on"
 gem "activemodel-serializers-xml"
-gem "alchemy_cms", "~> 8.3"
-gem "alchemy-devise", "~> 8.3"
+gem "alchemy_cms", "~> 8.4"
+gem "alchemy-devise", "~> 8.4"
 gem "bootsnap", require: false
 gem "dotenv-rails"
+gem "dragonfly", "~> 1.4"
 gem "haml-rails"
 gem "importmap-rails"
 # json 3.x changed JSON.parse's signature to keyword-only, breaking activesupport 8.1.3.1

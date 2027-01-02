@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_09_08_090100) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_29_135807) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.integer "blob_id", null: false
     t.datetime "created_at", precision: nil, null: false
@@ -62,6 +62,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_08_090100) do
     t.boolean "unique", default: false
     t.datetime "updated_at", null: false
     t.integer "updater_id"
+    t.text "cached_tag_list"
     t.index ["page_version_id"], name: "index_alchemy_elements_on_page_version_id"
     t.index ["parent_element_id"], name: "index_alchemy_elements_on_page_id_and_parent_element_id"
     t.index ["position"], name: "index_elements_on_page_id_and_position"
@@ -203,6 +204,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_08_090100) do
     t.integer "updater_id"
     t.string "urlname"
     t.boolean "visible", default: false
+    t.text "permitted_roles"
     t.index ["language_id"], name: "index_pages_on_language_id"
     t.index ["locked_at", "locked_by"], name: "index_alchemy_pages_on_locked_at_and_locked_by"
     t.index ["parent_id", "lft"], name: "index_pages_on_parent_id_and_lft"
