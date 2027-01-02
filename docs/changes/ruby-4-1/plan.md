@@ -62,3 +62,12 @@ Etienne approves or declines edits to Dockerfiles and workflows for this campaig
 - Step 2 forbids a version mismatch → fixed (step 2)
 - Step 7 forbids pushing to upstream → fixed (step 7)
 - One failed repository never holds back the others → fixed (the Repositories section)
+
+## Decisions during delivery
+
+Campaign ledger answers approved these exceptions to step 4, so the branch carries them:
+
+- The nokogiri 1.20.0 bump, with sqlite3 2.12.0 and the drop of the ffi platform variants from `Gemfile.lock`, because the 4.0 binaries cap Ruby below 4.1.
+- Minor and patch bumps of gems with open advisories (rails 8.1.4.1, rack, puma, debug and others).
+- The net-ssh 5 to 8 major bump, with sshkit and capistrano.
+- alchemy_cms 8.4.9 and alchemy-devise 8.4.2, with `dragonfly ~> 1.4` as a direct dependency and two copied Alchemy migrations.
