@@ -45,7 +45,7 @@ Etienne approves or declines edits to Dockerfiles and workflows for this campaig
 - CI: one workflow, `.github/workflows/ci.yml`. Job `ci` calls the reusable `eirvandelden/appkit/.github/workflows/rails-ci.yml@main` with `run_system_tests: false`. Job `boot_production` boots Rails in production mode with `spinel-coop/setup-rv` and `ruby-version: current`, so it reads `.ruby-version`.
 - Hooks: `lefthook.yml` and `.lefthook.yml` (shared dotfiles remote).
 
-## Decisions during delivery
+### Decisions during delivery
 
 Campaign ledger answers approved these exceptions to step 4, so the branch carries them:
 
